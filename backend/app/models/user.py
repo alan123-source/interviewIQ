@@ -46,3 +46,9 @@ class User(Base):
         back_populates="user",
         cascade="all,delete-orphan"
     )
+    interviews = relationship(
+
+        "Interview",
+        back_populates="user",
+        cascade="all,delete-orphan"
+    )

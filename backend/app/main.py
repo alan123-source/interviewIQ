@@ -3,10 +3,15 @@ from app.core.logging import setup_logging
 
 setup_logging()
 from fastapi import FastAPI
+from app.models.user import User
+from app.models.resume import Resume
+from app.models.interview import Interview
+from app.models.question import Question
 
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers.auth import router as auth_router
 from app.routers.resumes import router as resume_router
+from app.routers.interviews import router as interview_router
 from app.core.logging import setup_logging
 
 logger=logging.getLogger(__name__)
@@ -51,3 +56,4 @@ def health():
 
 app.include_router(auth_router)
 app.include_router(resume_router)
+app.include_router(interview_router)
